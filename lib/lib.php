@@ -3793,8 +3793,10 @@ function block_exaport_render_entrytype_control($entrytype, array $options = [
     $selectclass = $fluid ? 'custom-select form-select' : 'form-control custom-select';
     $html .= '<select id="exaport-entrytype-select" class="' . $selectclass . '">';
     foreach ($options as $val => $key) {
+        // Installed language packs can contain HTML entities in these plain-text labels.
+        $label = html_entity_decode(get_string($key, 'block_exaport'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $html .= '<option value="' . s($val) . '"' . ($entrytype === $val ? ' selected="selected"' : '')
-            . '>' . s(get_string($key, 'block_exaport')) . '</option>';
+            . '>' . s($label) . '</option>';
     }
     $html .= '</select></div>';
     return $html;
